@@ -1,10 +1,12 @@
-import React from "react"
+import React, { useState } from "react"
 import { GiHamburgerMenu } from "react-icons/gi";
 import { FaInstagram, FaTiktok } from "react-icons/fa";
 import { FaFacebookF , FaLinkedinIn} from "react-icons/fa";
 
 
 const App = () => {
+
+    const [menuOpen, setMenuOpen] = useState(false);
     
    return (
    <> 
@@ -12,21 +14,32 @@ const App = () => {
     <div className="text-white py-1 absolute top-0 left-0 w-screen z-9999 m-0 w-full">
         <div className=" w-screen bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white flex items-center space-x-2 justify-center px-6 shadow-sm">
             <p className="text-5xl md:text-6xl fond-bold mb-6"><i>TessBevs</i></p>
-           <ul className="flex flex-wrap space-x-14 text-xl ml-10">
+           <ul className="hidden md:flex flex flex-wrap space-x-14 text-xl ml-10">
                 <li><a href="#">Menu</a></li>
                 <li><a href="#">Home</a></li>
                 <li><a href="#">About</a></li>
                 <li><a href="#">Contacts</a></li>
  
             </ul>
-            <div className="border border-black p-2"> 
+            <div className="md:hidden border border-black p-2"
+            onClick={() => setMenuOpen(!menuOpen)}
+            > 
             
            
-                <GiHamburgerMenu/>
+                <GiHamburgerMenu size={24}/>
            </div>
         </div>
+
+        {menuOpen && (
+            <div className="md:hidden bg-pink-400 flex flex-row space-x-4 px-6 ">
+              <a href="#">Menu</a>
+              <a href="#">Home</a>
+              <a href="#">About</a>
+              <a href="#">Contacts</a>
+            </div>
+          )}
    {/*text+photo container*/}
-        <div className="flex px-15 py-6 align-center justify-center text-sm">
+        <div className="flex px-15 py-6 align-center justify-center text-sm flex-shrink-0">
             {/*text container */}
             <div>
 
@@ -67,7 +80,7 @@ const App = () => {
             
 
         </div>
-        <div className="container bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 m-0 w-[100%] flex flex-wrap px-10py-13 space-x-5 justify-center">
+        <div className="container bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 m-0 w-[100%] flex flex-wrap px-10py-13 space-x-5 md:w-100 justify-center">
                 <div className="card bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 flex wrap overflow-'hidden  border shadow-sm shadow-black">
                     <div className="card-content p-4">
 
@@ -90,7 +103,7 @@ const App = () => {
                     <div className="card-content p-4">
 
                         <h2 className="text-center font-bold uppercase">Banana Collies</h2>
-                        <p> Feel like Banana?youre covered!</p>
+                        <p> Feel like Banana?you're covered!</p>
                         
                     </div>
 
